@@ -340,6 +340,10 @@ namespace _15 {
     none: 3,
   }
 
+  enum Values_GlobalOperatingState {
+    normal: 0,
+  }
+
   enum Values_HmOperatingState {
     off: 0,
     heating: 1,
@@ -578,6 +582,11 @@ namespace _15 {
       /** Same value as the heat generator flow temperature on WP Eco 6 LI-C/HG */
       value: temp10;
     }
+
+    /** Return temperature energy metering 21-001 */
+    @inherit(r)
+    @ext(0x15, 0x81, 0x00, 0x42)
+    model EhpEnergyMeterReturnTemp is readTemp10;
 
     /** Flow temperature separate hot water energy metering 21-004 */
     @inherit(r)
@@ -1522,6 +1531,16 @@ namespace _15 {
     @inherit(r)
     @ext(0x17, 0x8a, 0x00, 0x44)
     model ZhHeatingEnergyMwh is readEnergyMwh;
+
+    /** 2nd heat generator hot water energy kWh part 23-006 */
+    @inherit(r)
+    @ext(0x17, 0x86, 0x00, 0x44)
+    model ZhHwEnergyKwh is readEnergyKwh10;
+
+    /** 2nd heat generator hot water energy MWh part 23-013 */
+    @inherit(r)
+    @ext(0x17, 0x8d, 0x00, 0x44)
+    model ZhHwEnergyMwh is readEnergyMwh;
   }
   @condition(Globals.GlobalAccessLevel.value, "'expert'")
   namespace Zh.expertlevel {
@@ -3641,6 +3660,17 @@ namespace _15 {
     @zz(0x15)
     @base(0x06, 0x21)
     model r {}
+
+    /** Global functions state 02-047 */
+    @inherit(r)
+    @ext(0x02, 0xaf, 0x00, 0x40)
+    model GlobalOperatingState {
+      ...limits<SIN>;
+
+      /** Global functions state */
+      @values(Values_GlobalOperatingState)
+      value: status;
+    }
 
     /** Date 02-070 */
     @inherit(r)
