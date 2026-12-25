@@ -42,6 +42,8 @@ Schreibbefehle sind nicht als Home-Assistant-Entitäten freigegeben (`filter-dir
 Die Quelle in `src/` bleibt englisch, damit sie zum PR passt. Der Feldkommentar von `value` und `hours` enthält den Gerätenamen,
 weil ebusd im Circuit keine Umlaute erlaubt.
 
+Betriebsstunden kommen als Stunden und Minuten vom Bus. Die cfg rechnet sie zu Dezimalstunden zusammen (15050 h 22 min = 15050,37 h).
+
 ## Abfragehäufigkeit
 
 ebusd fragt alle Werte der Nachrichtenliste selbst ab, eine Automation mit `/get` ist nicht nötig. Die Stufen stehen in
