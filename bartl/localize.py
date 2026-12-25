@@ -12,7 +12,12 @@ COMMON = dict(off="Abgeschaltet", auto="Automatik", heating="Heizbetrieb", cooli
   cooling_prerun="Vorlaufzeit Kühlbetrieb", defrost_prerun="Vorlaufzeit Abtaubetrieb", defrost="Abtaubetrieb",
   dripping="Abtropfen", defrost_lockout="Abtausperrzeit", dt_monitoring="dT Überwachung",
   defrost_preheating="Abtau Vorheizung", defrost_1="Abtauen 1", defrost_2="Abtauen 2", defrost_3="Abtauen 3",
-  minimum_off_time="Minimale Auszeit", bivalence_shutdown="Bivalenzabschaltung", energy_reduction="Energie Reduktion")
+  minimum_off_time="Minimale Auszeit", bivalence_shutdown="Bivalenzabschaltung", forced_throttling="Energie Reduktion",
+  alarm="Alarm", fault_2="Störung 2", blocked="Blockiert", flow_temp_max_shutdown="Abschaltung Vorlauf Maximum",
+  flow_temp_setpoint_shutdown="Abschaltung Vorlauf Sollwert", source_inlet_temp_max_shutdown="Abschaltung Quelleneintritt Maximum",
+  source_outlet_temp_min_shutdown="Abschaltung Quellenaustritt Minimum", hot_water_charging_lock="Warmwasser Ladesperre",
+  minimum_on_time="Minimale Einzeit", passive_cooling="Passivkühlung", heating_requested="Heizbetrieb angefordert",
+  cooling_requested="Kühlbetrieb angefordert")
 STATES = {
   "EhpOperatingState": {}, "ZhOperatingState": {},
   "EhpOperatingMode": dict(off="Aus", source_pump="Wärmequellenpumpe"), "ZhOperatingMode": dict(off="Aus"),
@@ -89,6 +94,11 @@ for r in rows:
     if r and re.fullmatch(r"(?:\[.*\])?w", r[0]):
         if r[3] in WRITE: active.add(r[3])
         else: r[0] = "#" + r[0]
+# Rohdaten der letzten drei Störungen (02-090), vorläufig zum Entschlüsseln des Formats
+for entry in range(3):
+    for block in range(4):
+        rows.append(["r9", "Globalfunktionen", "", f"RawErrorHistory{entry + 1}Block{block}", f"02-090 Störung {entry + 1} Block {block} (Rohdaten)",
+                     "", "15", "0622", f"02da{entry * 16 + block:02x}40", "value", "", "HEX:*", "", "", ""])
 if WRITE - active: fail("unbekannt in WRITE: " + ", ".join(sorted(WRITE - active)))
 out = io.StringIO(); csv.writer(out, lineterminator="\n").writerows(rows)
 open(path, "w", encoding="utf-8").write(out.getvalue())

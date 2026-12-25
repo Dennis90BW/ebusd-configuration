@@ -153,6 +153,7 @@ namespace _15 {
     expert: 2,
   }
 
+  /** values 15..27 and 29..38 are taken from an Ochsner TERRA DX (ID 24849) */
   enum Values_EhpOperatingState {
     off: 0,
     heating: 1,
@@ -169,7 +170,20 @@ namespace _15 {
     defrost_1: 12,
     defrost_2: 13,
     defrost_3: 14,
+    alarm: 15,
+    fault_2: 16,
+    blocked: 17,
+    flow_temp_max_shutdown: 21,
+    flow_temp_setpoint_shutdown: 22,
+    source_inlet_temp_max_shutdown: 23,
+    source_outlet_temp_min_shutdown: 24,
+    bivalence_shutdown: 26,
+    hot_water_charging_lock: 27,
     minimum_off_time: 28,
+    minimum_on_time: 29,
+    passive_cooling: 36,
+    heating_requested: 37,
+    cooling_requested: 38,
   }
 
   enum Values_EhpOperatingMode {
@@ -243,7 +257,7 @@ namespace _15 {
     off: 0,
     normal_charging: 1,
     comfort_charging: 2,
-    energy_reduction: 3,
+    forced_throttling: 3,
     forced_charging: 4,
     fault: 5,
   }
@@ -301,7 +315,7 @@ namespace _15 {
     reduced_heating: 3,
     frost_protection: 4,
     forced_consumption: 5,
-    energy_reduction: 6,
+    forced_throttling: 6,
     holiday: 7,
     party: 8,
     normal_cooling: 9,
@@ -404,10 +418,12 @@ namespace _15 {
     defrost: 7,
     fault: 8,
     dripping: 9,
-    dt_monitoring: 10,
+    defrost_lockout: 10,
     defrost_preheating: 11,
     defrost_1: 12,
     bivalence_shutdown: 26,
+    minimum_off_time: 28,
+    minimum_on_time: 29,
   }
 
   namespace Globals {
