@@ -187,7 +187,7 @@ namespace _15_21481 {
     Abgeschaltet: 0,
     Normal_Ladebetrieb: 1,
     Komfort_Ladebetrieb: 2,
-    Zwangsdrosselung: 3,
+    Energie_Reduktion: 3,
     Zwangsladung: 4,
     Stoerung: 5,
   }
@@ -260,7 +260,7 @@ namespace _15_21481 {
     Spar_Heizbetrieb: 3,
     Frostschutzbetrieb: 4,
     Zwangsabnahme: 5,
-    Zwangsdrosselung: 6,
+    Energie_Reduktion: 6,
     Ferienbetrieb: 7,
     Partybetrieb: 8,
     Normal_Kuehlbetrieb: 9,
@@ -281,7 +281,7 @@ namespace _15_21481 {
     Spar_Heizbetrieb: 3,
     Frostschutzbetrieb: 4,
     Zwangsabnahme: 5,
-    Zwangsdrosselung: 6,
+    Energie_Reduktion: 6,
     Ferienbetrieb: 7,
     Partybetrieb: 8,
     Normal_Kuehlbetrieb: 9,
@@ -307,7 +307,8 @@ namespace _15_21481 {
   }
 
   enum Values_status_26 {
-    nicht_aktiv1: 0,
+    nicht_aktiv: 0,
+    Pumpenkreis_ohne_Kuehlung: 1,
     Pumpenkreis_mit_Kuehlung: 2,
     Mischerkreis_ohne_Kuehlung: 3,
     Mischerkreis_mit_Kuehlung: 4,
@@ -338,7 +339,8 @@ namespace _15_21481 {
   }
 
   enum Values_status_30 {
-    nicht_aktiv1: 0,
+    nicht_aktiv: 0,
+    Pumpenkreis_ohne_Kuehlung: 1,
     Pumpenkreis_mit_Kuehlung: 2,
     Mischerkreis_ohne_Kuehlung: 3,
     Mischerkreis_mit_Kuehlung: 4,
@@ -588,13 +590,13 @@ namespace _15_21481 {
       temp: temp10;
     }
 
-    /** Heissgastemperatur 00-072 */
+    /** Verdampfertemperatur 00-074 */
     @inherit(r)
     @ext(0x85, 0, 0x2)
-    model EhpHotGasTemp {
+    model EhpEvaporatorTemp {
       parameters: parameter_temp10;
 
-      /** Heissgastemperatur im Kältekreis */
+      /** Verdampfertemperatur im Kältekreis */
       temp: temp10;
     }
 
@@ -1991,7 +1993,7 @@ namespace _15_21481 {
 
       /** Zustand Warmwasserregelung */
       @values(Values_temp)
-      temp: status;
+      status: status;
     }
   }
   namespace Ww_param {
@@ -3786,7 +3788,7 @@ namespace _15_21481 {
       /** Berechnete Gesamtheizleistung */
       @unit("kW")
       @divisor(10)
-      temp: SIN;
+      power: SIN;
     }
 
     /** Heizleistung Warmwasser 02-041 */
@@ -3798,7 +3800,7 @@ namespace _15_21481 {
       /** Berechnete Gesamt Warmwasser Ladeleistung */
       @unit("kW")
       @divisor(10)
-      temp: SIN;
+      power: SIN;
     }
 
     /** Status Wärmemanager 02-054 */
@@ -3862,10 +3864,10 @@ namespace _15_21481 {
     @inherit(r)
     @ext(0x81, 0, 0x10)
     model HmHwSystemFlowSolltemp {
-      parameters: parameter_temp1;
+      parameters: parameter_temp10;
 
       /** Berechneter Sollwert für die Anlagenvorlauftemperatur Warmwasser Ladebetrieb */
-      temp: temp1;
+      temp: temp10;
     }
 
     /** Anlagetemperatur 00-107 */
@@ -3897,7 +3899,7 @@ namespace _15_21481 {
       /** Berechnete Gesamtheizleistung */
       @unit("kW")
       @divisor(10)
-      temp: SIN;
+      power: SIN;
     }
 
     /** Heizleistung Warmwasser 02-041 */
@@ -3909,7 +3911,7 @@ namespace _15_21481 {
       /** Berechnete Gesamt Warmwasser Ladeleistung */
       @unit("kW")
       @divisor(10)
-      temp: SIN;
+      power: SIN;
     }
 
     /** Status Wärmemanager 02-054 */

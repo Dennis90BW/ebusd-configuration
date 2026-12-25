@@ -82,13 +82,13 @@ scalar min_temp1 extends temp1;
 
 /** Maximum */
 model max_temp1_1b {
-  sch: SCH;
+  max: SCH;
   @maxLength(1) ign: IGN;
 }
 
 /** Minimum */
 model min_temp1_1b {
-  sch: SCH;
+  min: SCH;
   @maxLength(1) ign: IGN;
 }
 
@@ -118,25 +118,25 @@ scalar min_time extends MIN;
 
 /** Maximum */
 model max_wd {
-  wd: wd;
+  max: wd;
   @maxLength(1) ign: IGN;
 }
 
 /** Minimum */
 model min_wd {
-  wd: wd;
+  min: wd;
   @maxLength(1) ign: IGN;
 }
 
 /** Maximum */
 model max_range {
-  range: range;
+  max: range;
   @maxLength(1) ign: IGN;
 }
 
 /** Minimum */
 model min_range {
-  range: range;
+  min: range;
   @maxLength(1) ign: IGN;
 }
 

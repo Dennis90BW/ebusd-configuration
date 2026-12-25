@@ -1,0 +1,26 @@
+# Vorlage: Werte mit <...> aus dem bestehenden Container übernehmen.
+services:
+  ebusd:
+    image: john30/ebusd:v26.1
+    container_name: ebusd
+    restart: unless-stopped
+    ports:
+      - 8888:8888
+    volumes:
+      # Pfad zum Klon dieses Repositorys anpassen
+      - ./config:/bartl/config:ro
+      - ./mqtt-hassio.cfg:/bartl/mqtt-hassio.cfg:ro
+    # Nur bei USB-Adapter:
+    #devices:
+    #  - /dev/ttyUSB0:/dev/ttyUSB0
+    environment:
+      EBUSD_DEVICE: "<Adapter wie bisher, z. B. ens:IP:9999>"
+      EBUSD_CONFIGPATH: "/bartl/config"
+      # Nur Adresse 15 (Regler) scannen und danach 15.21481.csv laden
+      EBUSD_SCANCONFIG: "15"
+      EBUSD_MQTTHOST: "<Broker>"
+      EBUSD_MQTTPORT: 1883
+      EBUSD_MQTTUSER: "${MQTT_USER}"
+      EBUSD_MQTTPASS: "${MQTT_PASS}"
+      EBUSD_MQTTJSON: ""
+      EBUSD_MQTTINT: "/bartl/mqtt-hassio.cfg"
