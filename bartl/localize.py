@@ -29,6 +29,15 @@ STATES = {
   "HmOperatingState": dict(heating="Heizen", cooling="Kühlen"),
   "GlobalOperatingState": dict(normal="Normalbetrieb"),
 }
+# Nur diese Schreibbefehle bleiben aktiv, alle anderen stehen auskommentiert in der CSV.
+# Bewusst gesperrt: Fachmann-Werte, Applikationstypen, Wärmeerzeuger, Passwort, Legionellenschutz.
+WRITE = set("""HwcOperatingModeWrite HwcComfortTempSetpointWrite HcRoomProtectionTempWrite
+  HcComfortHeatingThresholdTempWrite HcOperatingModeWrite HcComfortRoomTempSetpointWrite
+  HcReducedRoomTempSetpointWrite HcComfortAdjustmentWrite
+  HcHoliday1Write HcHoliday2Write HcHoliday3Write""".split())
+for n in ("HwcScheduleWritePart", "HwcCirculationScheduleWritePart",
+          "HcSchedule1WritePart", "HcSchedule2WritePart", "HcSchedule3WritePart"):
+    WRITE.update(n + str(i) for i in range(10))
 ONOFF = dict(off="Aus", on="Ein")
 ASCII = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue"})  # ebusd erlaubt keine Umlaute im Circuit
 def fail(msg): sys.exit("localize.py: " + msg)
@@ -38,6 +47,7 @@ for line in open(os.path.join(here, "poll-priority.txt"), encoding="utf-8"):
         p, n = line.split(); prio[n] = p
 rows = list(csv.reader(open(path, encoding="utf-8")))
 found = set()
+active = set()
 for r in rows:
     m = re.fullmatch(r"((?:\[.*\])?)(r|w)\d?", r[0]) if r else None
     if not m or len(r) < 5:
@@ -70,5 +80,10 @@ for r in rows:
             if v[1] not in table: fail(f"kein deutscher Text für {name}: {v[1]}")
         r[i + 3] = ";".join(f"{v[0]}={table[v[1]]}" for v in items)
 if set(prio) - found: fail("unbekannt in poll-priority.txt: " + ", ".join(sorted(set(prio) - found)))
+for r in rows:
+    if r and re.fullmatch(r"(?:\[.*\])?w", r[0]):
+        if r[3] in WRITE: active.add(r[3])
+        else: r[0] = "#" + r[0]
+if WRITE - active: fail("unbekannt in WRITE: " + ", ".join(sorted(WRITE - active)))
 out = io.StringIO(); csv.writer(out, lineterminator="\n").writerows(rows)
 open(path, "w", encoding="utf-8").write(out.getvalue())

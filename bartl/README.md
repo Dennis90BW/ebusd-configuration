@@ -44,6 +44,11 @@ weil ebusd im Circuit keine Umlaute erlaubt.
 
 Betriebsstunden kommen als Stunden und Minuten vom Bus. Die cfg rechnet sie zu Dezimalstunden zusammen (15050 h 22 min = 15050,37 h).
 
+## Schreiben
+
+Nur 61 unkritische Schreibbefehle sind aktiv (Liste `WRITE` in `localize.py`), 138 stehen auskommentiert in der CSV: Fachmann-Werte,
+Applikationstypen, Wärmeerzeuger, Passwort und Legionellenschutz. An der Anlage ist noch kein Schreibbefehl getestet.
+
 ## Abfragehäufigkeit
 
 ebusd fragt alle Werte der Nachrichtenliste selbst ab, eine Automation mit `/get` ist nicht nötig. Die Stufen stehen in
