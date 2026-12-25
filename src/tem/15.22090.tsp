@@ -8,7 +8,7 @@ namespace Tem;
 
 @zz(0x15)
 namespace _15 {
-  // TEM heat pump manager (Bartl heat pumps, e.g. WP Eco 6S-HG from PR 129, ECO 5 LS/HG)
+  // TEM heat pump manager (Bartl heat pumps, e.g. WP Eco 6S-HG from PR 129, ECO 5 LS/HG, WP Eco 6 LI-C/HG)
   // The file is named after the software ID 22090 of the manager (scan ID, also in 04-094).
   //
   // Addresses
@@ -162,9 +162,12 @@ namespace _15 {
     defrost: 7,
     fault: 8,
     dripping: 9,
-    dt_monitoring: 10,
+    defrost_lockout: 10,
     defrost_preheating: 11,
     defrost_1: 12,
+    defrost_2: 13,
+    defrost_3: 14,
+    minimum_off_time: 28,
   }
 
   enum Values_EhpOperatingMode {
@@ -238,7 +241,7 @@ namespace _15 {
     off: 0,
     normal_charging: 1,
     comfort_charging: 2,
-    forced_throttling: 3,
+    energy_reduction: 3,
     forced_charging: 4,
     fault: 5,
   }
@@ -296,7 +299,7 @@ namespace _15 {
     reduced_heating: 3,
     frost_protection: 4,
     forced_consumption: 5,
-    forced_throttling: 6,
+    energy_reduction: 6,
     holiday: 7,
     party: 8,
     normal_cooling: 9,
@@ -564,6 +567,16 @@ namespace _15 {
 
       /** Compressor switching cycles 2nd stage */
       value: HCD;
+    }
+
+    /** Flow temperature energy metering 21-000 */
+    @inherit(r)
+    @ext(0x15, 0x80, 0x00, 0x42)
+    model EhpEnergyMeterFlowTemp {
+      ...limits<temp10>;
+
+      /** Same value as the heat generator flow temperature on WP Eco 6 LI-C/HG */
+      value: temp10;
     }
 
     /** Flow temperature separate hot water energy metering 21-004 */
@@ -3171,6 +3184,16 @@ namespace _15 {
       ...limits<temp10>;
 
       /** Upper heating buffer temperature (switch-on temperature) */
+      value: temp10;
+    }
+
+    /** System return temperature 00-017 */
+    @inherit(r)
+    @ext(0x00, 0x91, 0x00, 0x50)
+    model HmSystemReturnTemp {
+      ...limits<temp10>;
+
+      /** Same value as returntemp in broadcast 0801 */
       value: temp10;
     }
 

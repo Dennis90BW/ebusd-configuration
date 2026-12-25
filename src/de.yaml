@@ -3935,6 +3935,10 @@ Output for the compressor: Stellgröße für den Verdichter
 Diverter valve passive cooling 01-086: Umlenkventil Passiv Kühlung 01-086
 Output for the passive cooling diverter valve: Stellgröße für das Umlenkventil Passivkühlung
 Evaporator temperature 00-074: Verdampfertemperatur 00-074
+Flow temperature energy metering 21-000: Vorlauftemperatur Energiemessung 21-000
+Same value as the heat generator flow temperature on WP Eco 6 LI-C/HG: Gleicher Wert wie die Wärmeerzeuger Vorlauftemperatur bei WP Eco 6 LI-C/HG
+System return temperature 00-017: Anlagenrücklauftemperatur 00-017
+Same value as returntemp in broadcast 0801: Gleicher Wert wie returntemp im Broadcast 0801
 Successful defrost cycles 02-062: Erfolgreiche Abtauzyklen 02-062
 Failed defrost cycles 02-063: Erfolglose Abtauzyklen 02-063
 DT reference 1 02-064: DT Referenz 1 02-064
