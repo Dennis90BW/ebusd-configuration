@@ -1,4 +1,5 @@
 # Vorlage: Werte mit <...> aus dem bestehenden Container übernehmen.
+# MQTT_USER und MQTT_PASS in eine Datei .env daneben schreiben.
 services:
   ebusd:
     image: john30/ebusd:v26.1
@@ -7,14 +8,13 @@ services:
     ports:
       - 8888:8888
     volumes:
-      # Pfad zum Klon dieses Repositorys anpassen
       - ./config:/bartl/config:ro
       - ./mqtt-hassio.cfg:/bartl/mqtt-hassio.cfg:ro
     # Nur bei USB-Adapter:
     #devices:
-    #  - /dev/ttyUSB0:/dev/ttyUSB0
+    #  - /dev/ttyACM0:/dev/ttyACM0
     environment:
-      EBUSD_DEVICE: "<Adapter wie bisher, z. B. ens:IP:9999>"
+      EBUSD_DEVICE: "<wie bisher, z. B. ens:192.168.178.50:9999 oder ens:/dev/ttyACM0>"
       EBUSD_CONFIGPATH: "/bartl/config"
       # Nur Adresse 15 (Regler) scannen und danach 15.21481.csv laden
       EBUSD_SCANCONFIG: "15"
