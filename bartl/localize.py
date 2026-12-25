@@ -34,10 +34,13 @@ STATES = {
 WRITE = set("""HwcOperatingModeWrite HwcComfortTempSetpointWrite HcRoomProtectionTempWrite
   HcComfortHeatingThresholdTempWrite HcOperatingModeWrite HcComfortRoomTempSetpointWrite
   HcReducedRoomTempSetpointWrite HcComfortAdjustmentWrite
-  HcHoliday1Write HcHoliday2Write HcHoliday3Write""".split())
+  HcHoliday1Write HcHoliday2Write HcHoliday3Write
+  HwcCirculationPumpOperatingModeWrite""".split())
 for n in ("HwcScheduleWritePart", "HwcCirculationScheduleWritePart",
           "HcSchedule1WritePart", "HcSchedule2WritePart", "HcSchedule3WritePart"):
     WRITE.update(n + str(i) for i in range(10))
+# ohne die Bedingung Zugangslevel "Expert": ob die Regelung 05-006 auch bei geschlossenem Schloss annimmt, wird noch getestet
+UNLOCKED = {"HwcCirculationPumpOperatingMode", "HwcCirculationPumpOperatingModeWrite"}
 ONOFF = dict(off="Aus", on="Ein")
 ASCII = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue"})  # ebusd erlaubt keine Umlaute im Circuit
 def fail(msg): sys.exit("localize.py: " + msg)
@@ -55,6 +58,8 @@ for r in rows:
     name = r[3]
     area = next((a for p, a in AREAS if name.startswith(p)), None) or fail("kein Bereich für " + name)
     r[1] = area.translate(ASCII)
+    if name in UNLOCKED:
+        r[0] = m[2]
     if m[2] == "r" and name in prio:
         r[0] = m[1] + "r" + prio[name]; found.add(name)
     c = re.fullmatch(r"(.*?) (\d\d-\d{3})(.*)", r[4])

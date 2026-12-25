@@ -46,7 +46,7 @@ Betriebsstunden kommen als Stunden und Minuten vom Bus. Die cfg rechnet sie zu D
 
 ## Schreiben
 
-Nur 61 unkritische Schreibbefehle sind aktiv (Liste `WRITE` in `localize.py`), 138 stehen auskommentiert in der CSV: Fachmann-Werte,
+Nur 62 unkritische Schreibbefehle sind aktiv (Liste `WRITE` in `localize.py`), 137 stehen auskommentiert in der CSV: Fachmann-Werte,
 Applikationstypen, Wärmeerzeuger, Passwort und Legionellenschutz. An der Anlage ist noch kein Schreibbefehl getestet.
 
 ## Abfragehäufigkeit
