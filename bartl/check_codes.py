@@ -6,7 +6,7 @@ Aufruf: python3 check_codes.py [HOST] [PORT] [CIRCUIT]"""
 import csv, os, re, socket, sys, time
 host = sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1"
 port = int(sys.argv[2]) if len(sys.argv) > 2 else 8888
-circuit = sys.argv[3] if len(sys.argv) > 3 else "21481"
+circuit = sys.argv[3] if len(sys.argv) > 3 else "15"
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config/tem/15.21481.csv")
 expected = {}
 for row in csv.reader(open(path, encoding="utf-8")):
