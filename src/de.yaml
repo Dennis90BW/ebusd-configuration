@@ -3931,10 +3931,18 @@ Heat pump application type 15-006: Applikationstyp Wärmepumpe 15-006
 Loads a predefined parameter set for the heat pump function: Damit kann ein vordefinierter Parametersatz für die Wärmepumpenfunktion
   geladen werden
 Compressor 01-076: Verdichter 01-076
-Output for the compressor: Stellgröße für den Verdichter
 Diverter valve passive cooling 01-086: Umlenkventil Passiv Kühlung 01-086
 Output for the passive cooling diverter valve: Stellgröße für das Umlenkventil Passivkühlung
 Evaporator temperature 00-074: Verdampfertemperatur 00-074
+Flow temperature energy metering 21-000: Vorlauftemperatur Energiemessung 21-000
+Return temperature energy metering 21-001: Rücklauftemperatur Energiemessung 21-001
+Global functions state 02-047: Status Globalfunktionen 02-047
+Global functions state: Status Globalfunktionen
+2nd heat generator hot water energy kWh part 23-006: Warmwasserenergie 2. Wärmeerzeuger kWh-Anteil 23-006
+2nd heat generator hot water energy MWh part 23-013: Warmwasserenergie 2. Wärmeerzeuger MWh-Anteil 23-013
+Same value as the heat generator flow temperature on WP Eco 6 LI-C/HG: Gleicher Wert wie die Wärmeerzeuger Vorlauftemperatur bei WP Eco 6 LI-C/HG
+System return temperature 00-017: Anlagenrücklauftemperatur 00-017
+'Same value as returntemp in broadcast 0801, no value seen while the heat pump is off': 'Gleicher Wert wie returntemp im Broadcast 0801, bei abgeschalteter Wärmepumpe kein Wert gesehen'
 Successful defrost cycles 02-062: Erfolgreiche Abtauzyklen 02-062
 Failed defrost cycles 02-063: Erfolglose Abtauzyklen 02-063
 DT reference 1 02-064: DT Referenz 1 02-064
@@ -4017,7 +4025,6 @@ Flow rate separate hot water charging 17-016: Durchfluss separate Warmwasser Lad
 Heat generator pump power share for COP 17-017: WEP Leistungsanteil für COP Bestimmung 17-017
 Heat source pump power share for COP 17-018: WQP Leistungsanteil für COP Bestimmung 17-018
 Heat generator pump 01-022: Pumpe Wärmeerzeuger 01-022
-Output for the heat generator pump: Stellgröße für die Wärmeerzeugerpumpe
 Heat source pump 01-077: Pumpe Wärmequelle 01-077
 2nd heat generator (e.g. electric heater): 2. Wärmeerzeuger (z. B. Heizstab)
 2nd heat generator state 02-053: Status 2. Wärmeerzeuger 02-053
@@ -4143,7 +4150,6 @@ Comfort adjustment 03-058: Behaglichkeit 03-058
 Manual mode setpoint 07-009: Solltemperatur Handbetrieb 07-009
 Heating circuit application type 07-076: Applikationstyp Heizkreis 07-076
 Heating circuit pump 01-020: Heizkreispumpe 01-020
-Output for a heating circuit pump: Stellgröße für eine Heizkreispumpe
 Mixer 01-021: Mischer 01-021
 Output for a heating circuit mixing valve: Stellgröße für ein Heizkreis Mischventil
 Heating circuit holidays 03-071: Ferien Heizkreis 03-071
@@ -4257,7 +4263,6 @@ Temperature: Temperatur
 Temperature (divisor 10): Temperatur (Teiler 10)
 Temperature difference (divisor 10): Temperaturdifferenz (Teiler 10)
 Temperature (divisor 2): Temperatur (Teiler 2)
-compressor output, values 1/2 assumed from the maximum 2 reported by the manager: Stellgröße Verdichter, Werte 1/2 abgeleitet aus dem von der Regelung gemeldeten Maximum 2
 Hot water time program 05-061, write part 0 (assignment, write all parts 0..9 in this order): Zeitprogramm Warmwasser 05-061, Teil 0 schreiben (Zuordnung, alle Teile 0..9 in dieser Reihenfolge schreiben)
 Hot water time program 05-061, write part 1 (day programs, write all parts 0..9 in this order): Zeitprogramm Warmwasser 05-061, Teil 1 schreiben (Tagesprogramme, alle Teile 0..9 in dieser Reihenfolge schreiben)
 Hot water time program 05-061, write part 2 (day programs, write all parts 0..9 in this order): Zeitprogramm Warmwasser 05-061, Teil 2 schreiben (Tagesprogramme, alle Teile 0..9 in dieser Reihenfolge schreiben)
@@ -4360,3 +4365,14 @@ Flow rate (divisor 10) in one unsigned byte: Durchfluss (Teiler 10) in einem Byt
 Gradient (divisor 10) in one unsigned byte: Gradient (Teiler 10) in einem Byte ohne Vorzeichen
 Temperature in one signed byte: Temperatur in einem Byte mit Vorzeichen
 Temperature difference (divisor 10) in one signed byte: Temperaturdifferenz (Teiler 10) in einem Byte mit Vorzeichen
+screed drying program, the maximum reported by the manager is 2: Austrocknungsprogramm, das von der Regelung gemeldete Maximum ist 2
+Percentage: Prozentwert
+Manual defrost start 15-000: Abtaustart manuell 15-000
+Cooling and defrost valve 01-078: Kühl- Abtauventil 01-078
+Defrost frost protection request 01-082: Abtau Frostschutzanforderung 01-082
+Hot gas extraction valve 01-126: Ventil Heissgasauskopplung 01-126
+2nd heat generator application type 10-076: Applikationstyp Zusatzheizung 10-076
+2nd heat generator output 01-040: Zusatzheizung 01-040
+Hot water temperature priority mode 05-069: Warmwassertemperatur Vorzugsbetrieb 05-069
+Hot water temperature reduced mode 05-086: Spar Warmwassertemperatur 05-086
+Hot water pump request 01-064: Warmwasser Pumpenanforderung 01-064

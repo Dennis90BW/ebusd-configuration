@@ -8,7 +8,7 @@ namespace Tem;
 
 @zz(0x15)
 namespace _15 {
-  // TEM heat pump manager (Bartl heat pumps, e.g. WP Eco 6S-HG from PR 129, ECO 5 LS/HG)
+  // TEM heat pump manager (Bartl heat pumps, e.g. WP Eco 6S-HG from PR 129, ECO 5 LS/HG, WP Eco 6 LI-C/HG)
   // The file is named after the software ID 22090 of the manager (scan ID, also in 04-094).
   //
   // Addresses
@@ -130,11 +130,13 @@ namespace _15 {
     on: 1,
   }
 
-  /** compressor output, values 1/2 assumed from the maximum 2 reported by the manager */
-  enum Values_EhpCompressor {
-    off: 0,
-    stage_1: 1,
-    stage_2: 2,
+  enum Values_EhpDefrostStart {
+    auto: 0,
+  }
+
+  /** screed drying program, the maximum reported by the manager is 2 */
+  enum Values_GlobalModeDrying {
+    stop: 0,
   }
 
   enum Values_GlobalCommands {
@@ -162,9 +164,12 @@ namespace _15 {
     defrost: 7,
     fault: 8,
     dripping: 9,
-    dt_monitoring: 10,
+    defrost_lockout: 10,
     defrost_preheating: 11,
     defrost_1: 12,
+    defrost_2: 13,
+    defrost_3: 14,
+    minimum_off_time: 28,
   }
 
   enum Values_EhpOperatingMode {
@@ -176,7 +181,7 @@ namespace _15 {
 
   enum Values_EhpType {
     none: 0,
-    controllable_without_protection: 1,
+    auxiliary_heater: 1,
     heat_pump_without_cooling: 5,
     heat_pump_with_cooling: 6,
     heat_pump_free_cooling: 9,
@@ -238,7 +243,7 @@ namespace _15 {
     off: 0,
     normal_charging: 1,
     comfort_charging: 2,
-    forced_throttling: 3,
+    energy_reduction: 3,
     forced_charging: 4,
     fault: 5,
   }
@@ -296,7 +301,7 @@ namespace _15 {
     reduced_heating: 3,
     frost_protection: 4,
     forced_consumption: 5,
-    forced_throttling: 6,
+    energy_reduction: 6,
     holiday: 7,
     party: 8,
     normal_cooling: 9,
@@ -335,6 +340,10 @@ namespace _15 {
     mixer_2_point: 1,
     pump_circuit: 2,
     none: 3,
+  }
+
+  enum Values_GlobalOperatingState {
+    normal: 0,
   }
 
   enum Values_HmOperatingState {
@@ -566,6 +575,21 @@ namespace _15 {
       value: HCD;
     }
 
+    /** Flow temperature energy metering 21-000 */
+    @inherit(r)
+    @ext(0x15, 0x80, 0x00, 0x42)
+    model EhpEnergyMeterFlowTemp {
+      ...limits<temp10>;
+
+      /** Same value as the heat generator flow temperature on WP Eco 6 LI-C/HG */
+      value: temp10;
+    }
+
+    /** Return temperature energy metering 21-001 */
+    @inherit(r)
+    @ext(0x15, 0x81, 0x00, 0x42)
+    model EhpEnergyMeterReturnTemp is readTemp10;
+
     /** Flow temperature separate hot water energy metering 21-004 */
     @inherit(r)
     @ext(0x15, 0x84, 0x00, 0x42)
@@ -639,13 +663,7 @@ namespace _15 {
     /** Compressor 01-076 */
     @inherit(r)
     @ext(0x01, 0xcc, 0x00, 0x42)
-    model EhpCompressor {
-      ...limits<SIN>;
-
-      /** Output for the compressor */
-      @values(Values_EhpCompressor)
-      value: status;
-    }
+    model EhpCompressor is readPercent;
 
     /** Diverter valve passive cooling 01-086 */
     @inherit(r)
@@ -732,6 +750,56 @@ namespace _15 {
     @inherit(r)
     @ext(0x17, 0x8b, 0x00, 0x42)
     model EhpDefrostEnergyMwh is readEnergyMwh;
+
+    /** Heat generator pump 01-022 */
+    @inherit(r)
+    @ext(0x01, 0x96, 0x00, 0x42)
+    model EhpPump is readPercent;
+
+    /** Heat source pump 01-077 */
+    @inherit(r)
+    @ext(0x01, 0xcd, 0x00, 0x42)
+    model EhpSourcePump is readPercent;
+
+    /** Manual defrost start 15-000 */
+    @inherit(r)
+    @ext(0x0f, 0x80, 0x00, 0x42)
+    model EhpDefrostStart {
+      ...limits<SIN>;
+
+      @values(Values_EhpDefrostStart)
+      value: status;
+    }
+
+    /** Cooling and defrost valve 01-078 */
+    @inherit(r)
+    @ext(0x01, 0xce, 0x00, 0x42)
+    model EhpDefrostValve {
+      ...limits<SIN>;
+
+      @values(Values_OnOff)
+      value: status;
+    }
+
+    /** Defrost frost protection request 01-082 */
+    @inherit(r)
+    @ext(0x01, 0xd2, 0x00, 0x42)
+    model EhpDefrostFrostProtection {
+      ...limits<SIN>;
+
+      @values(Values_OnOff)
+      value: status;
+    }
+
+    /** Hot gas extraction valve 01-126 */
+    @inherit(r)
+    @ext(0x01, 0xfe, 0x00, 0x42)
+    model EhpHotGasValve {
+      ...limits<SIN>;
+
+      @values(Values_OnOff)
+      value: status;
+    }
   }
   @condition(Globals.GlobalAccessLevel.value, "'expert'")
   namespace Wp.expertlevel {
@@ -1434,27 +1502,6 @@ namespace _15 {
       @divisor(100)
       value: SIN;
     }
-
-    /** Heat generator pump 01-022 */
-    @inherit(r)
-    @ext(0x01, 0x96, 0x00, 0x42)
-    model EhpPump {
-      ...limits<SIN>;
-
-      /** Output for the heat generator pump */
-      @values(Values_OnOff)
-      value: status;
-    }
-
-    /** Heat source pump 01-077 */
-    @inherit(r)
-    @ext(0x01, 0xcd, 0x00, 0x42)
-    model EhpSourcePump {
-      ...limits<SIN>;
-
-      @values(Values_OnOff)
-      value: status;
-    }
   }
   /** 2nd heat generator (e.g. electric heater) */
   namespace Zh {
@@ -1509,9 +1556,17 @@ namespace _15 {
     @inherit(r)
     @ext(0x17, 0x8a, 0x00, 0x44)
     model ZhHeatingEnergyMwh is readEnergyMwh;
-  }
-  @condition(Globals.GlobalAccessLevel.value, "'expert'")
-  namespace Zh.expertlevel {
+
+    /** 2nd heat generator hot water energy kWh part 23-006 */
+    @inherit(r)
+    @ext(0x17, 0x86, 0x00, 0x44)
+    model ZhHwEnergyKwh is readEnergyKwh10;
+
+    /** 2nd heat generator hot water energy MWh part 23-013 */
+    @inherit(r)
+    @ext(0x17, 0x8d, 0x00, 0x44)
+    model ZhHwEnergyMwh is readEnergyMwh;
+
     /** 2nd heat generator type 09-007 */
     @inherit(r)
     @ext(0x09, 0x87, 0x00, 0x44)
@@ -1532,14 +1587,6 @@ namespace _15 {
       value: temp10;
     }
 
-    /** 2nd heat generator manual mode setpoint 09-020 */
-    @inherit(w)
-    @ext(0x09, 0x94, 0x00, 0x44)
-    model ZhManualModeTempSetpointWrite {
-      /** Setpoint for the 2nd heat generator in manual mode. */
-      value: temp10;
-    }
-
     /** 2nd heat generator operating mode 09-075 */
     @inherit(r)
     @ext(0x09, 0xcb, 0x00, 0x44)
@@ -1549,6 +1596,26 @@ namespace _15 {
       /** In manual heating mode the 2nd heat generator is requested permanently with the manual setpoint 09-020. */
       @values(Values_ZhOperatingMode)
       value: status;
+    }
+
+    /** 2nd heat generator application type 10-076 */
+    @inherit(r)
+    @ext(0x0a, 0xcc, 0x00, 0x44)
+    model ZhApplicationType is readStatus;
+
+    /** 2nd heat generator output 01-040 */
+    @inherit(r)
+    @ext(0x01, 0xa8, 0x00, 0x44)
+    model ZhOutput is readPercent;
+  }
+  @condition(Globals.GlobalAccessLevel.value, "'expert'")
+  namespace Zh.expertlevel {
+    /** 2nd heat generator manual mode setpoint 09-020 */
+    @inherit(w)
+    @ext(0x09, 0x94, 0x00, 0x44)
+    model ZhManualModeTempSetpointWrite {
+      /** Setpoint for the 2nd heat generator in manual mode. */
+      value: temp10;
     }
 
     /** 2nd heat generator operating mode 09-075 */
@@ -1905,6 +1972,25 @@ namespace _15 {
     @inherit(r)
     @ext(0x02, 0x8b, 0x00, 0x4e)
     model HwcPartyTimer is readMinutes;
+
+    /** Hot water temperature priority mode 05-069 */
+    @inherit(r)
+    @ext(0x05, 0xc5, 0x00, 0x4e)
+    model HwcPriorityTempSetpoint is readTemp10;
+
+    /** Hot water temperature reduced mode 05-086 */
+    @inherit(r)
+    @ext(0x05, 0xd6, 0x00, 0x4e)
+    model HwcReducedTempSetpoint {
+      ...limits1<temp1_sch>;
+      value: temp1_sch;
+      @maxLength(1) ign: IGN;
+    }
+
+    /** Hot water pump request 01-064 */
+    @inherit(r)
+    @ext(0x01, 0xc0, 0x00, 0x4e)
+    model HwcPumpRequest is readPercent;
   }
   @condition(Globals.GlobalAccessLevel.value, "'expert'")
   namespace Ww.expertlevel {
@@ -2710,13 +2796,7 @@ namespace _15 {
     /** Heating circuit pump 01-020 */
     @inherit(r)
     @ext(0x01, 0x94, 0x00, 0x4a)
-    model HcPump {
-      ...limits<SIN>;
-
-      /** Output for a heating circuit pump */
-      @values(Values_OnOff)
-      value: status;
-    }
+    model HcPump is readPercent;
 
     /** Mixer 01-021 */
     @inherit(r)
@@ -2749,6 +2829,20 @@ namespace _15 {
     @inherit(w)
     @ext(0x03, 0xc7, 0x02, 0x4a)
     model HcHoliday3Write is holiday;
+
+    /** Heating limit reduced mode 03-002 */
+    @inherit(r)
+    @ext(0x03, 0x82, 0x00, 0x4a)
+    model HcHeatingThresholdTempReduced is readTemp10;
+
+    /** Heating circuit increase low tariff 07-031 */
+    @inherit(r)
+    @ext(0x07, 0x9f, 0x00, 0x4a)
+    model HcOffsetLowTariff {
+      ...limits1<temp2K_uch>;
+      value: temp2K_uch;
+      @maxLength(1) ign: IGN;
+    }
   }
   @condition(Globals.GlobalAccessLevel.value, "'expert'")
   namespace Hk.expertlevel {
@@ -2761,11 +2855,6 @@ namespace _15 {
     @inherit(w)
     @ext(0x03, 0x81, 0x00, 0x4a)
     model HcTempFlowBasePointWrite is writeTemp10;
-
-    /** Heating limit reduced mode 03-002 */
-    @inherit(r)
-    @ext(0x03, 0x82, 0x00, 0x4a)
-    model HcHeatingThresholdTempReduced is readTemp10;
 
     /** Heating limit reduced mode 03-002 */
     @inherit(w)
@@ -3102,15 +3191,6 @@ namespace _15 {
     model HcTempFlowMaxWrite is writeTemp10;
 
     /** Heating circuit increase low tariff 07-031 */
-    @inherit(r)
-    @ext(0x07, 0x9f, 0x00, 0x4a)
-    model HcOffsetLowTariff {
-      ...limits1<temp2K_uch>;
-      value: temp2K_uch;
-      @maxLength(1) ign: IGN;
-    }
-
-    /** Heating circuit increase low tariff 07-031 */
     @inherit(w)
     @ext(0x07, 0x9f, 0x00, 0x4a)
     model HcOffsetLowTariffWrite {
@@ -3173,6 +3253,16 @@ namespace _15 {
       ...limits<temp10>;
 
       /** Upper heating buffer temperature (switch-on temperature) */
+      value: temp10;
+    }
+
+    /** System return temperature 00-017 */
+    @inherit(r)
+    @ext(0x00, 0x91, 0x00, 0x50)
+    model HmSystemReturnTemp {
+      ...limits<temp10>;
+
+      /** Same value as returntemp in broadcast 0801, no value seen while the heat pump is off */
       value: temp10;
     }
 
@@ -3621,6 +3711,17 @@ namespace _15 {
     @base(0x06, 0x21)
     model r {}
 
+    /** Global functions state 02-047 */
+    @inherit(r)
+    @ext(0x02, 0xaf, 0x00, 0x40)
+    model GlobalOperatingState {
+      ...limits<SIN>;
+
+      /** Global functions state */
+      @values(Values_GlobalOperatingState)
+      value: status;
+    }
+
     /** Date 02-070 */
     @inherit(r)
     @ext(0x02, 0xc6, 0x00, 0x40)
@@ -3669,7 +3770,12 @@ namespace _15 {
     /** Screed drying program mode 04-060 */
     @inherit(r)
     @ext(0x04, 0xbc, 0x00, 0x40)
-    model GlobalModeDrying is readStatus;
+    model GlobalModeDrying {
+      ...limits<SIN>;
+
+      @values(Values_GlobalModeDrying)
+      value: status;
+    }
 
     /** Global function application type 04-076 */
     @inherit(r)
