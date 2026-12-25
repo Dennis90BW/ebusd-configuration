@@ -4,6 +4,8 @@ services:
   ebusd:
     image: john30/ebusd:v26.1
     container_name: ebusd
+    # Geräte erkennen und danach die passende CSV laden
+    command: ["--scanconfig"]
     restart: unless-stopped
     ports:
       - 8888:8888
@@ -16,8 +18,6 @@ services:
     environment:
       EBUSD_DEVICE: "<wie bisher, z. B. ens:192.168.178.50:9999 oder ens:/dev/ttyACM0>"
       EBUSD_CONFIGPATH: "/bartl/config"
-      # Nur Adresse 15 (Regler) scannen und danach 15.21481.csv laden
-      EBUSD_SCANCONFIG: "15"
       EBUSD_MQTTHOST: "<Broker>"
       EBUSD_MQTTPORT: 1883
       EBUSD_MQTTUSER: "${MQTT_USER}"
