@@ -7,7 +7,9 @@
 - `update-config.sh` erzeugt `config/` neu. Das übernimmt auf GitHub der Workflow `build-bartl.yml` nach jeder Änderung in `src/`
 
 **Stand 25.12.2026:** läuft an der Anlage (ID 21481, SW 0594, HW 0102) mit ebusd 26.1. Auf Zugangslevel "User" melden 83 von 88
-Werten den erwarteten Display-Code. Fünf gibt es an der Anlage nicht (Antwort 31-127): 01-086, 02-062, 02-063, 02-064, 03-013.
+Werten den erwarteten Display-Code. 02-062, 02-063, 02-064 und 03-013
+antworten erst auf Zugangslevel "Expert", 01-086 gibt es an der Anlage nicht (Antwort 31-127). Auf Level "Expert" melden 118 von
+139 weiteren Werten den erwarteten Code, 21 gibt es nicht. Keiner ist vertauscht.
 
 ## Grundlage
 
@@ -17,6 +19,7 @@ direkt über den Display-Code gelesen, nicht über die Position im Menü. Eigene
 - Status Wärmepumpe: 10 Abtausperrzeit, 13 Abtauen 2, 14 Abtauen 3, 28 Minimale Auszeit
 - "Energie Reduktion" statt "Zwangsdrosselung"
 - 21-000, 21-001, 02-047, bei der Zusatzheizung 23-006 und 23-013 (Namen vom Display)
+- 05-004 Legionellenschutztemperatur ohne Nachkommastelle (60 statt 6,0 °C)
 - Relaisausgänge in Prozent statt Ein/Aus: 01-020, 01-022, 01-076, 01-077
 - neu vom Display: 01-040, 01-064, 01-078, 01-082, 01-126, 05-069, 05-086, 10-076, 15-000
 - auf Zugangslevel "User" lesbar statt nur "Expert": 01-022, 01-077, 03-002, 07-031 und bei der Zusatzheizung 09-007, 09-020, 09-075
@@ -49,4 +52,5 @@ verglichen, die übrigen haben denselben Aufbau. Der Kaskadenmanager (00-009, 01
 
 Die neuen und umgestellten Werte sind mit ebusd 26.1 simuliert, an der Anlage aber noch nicht gelesen.
 
-Offen: 00-017 (Name), die Texte 1 bis 3 von 02-047, der Text von 02-053 Status 10 und alle Einstellungen der Fachmann-Ebene.
+Offen: 00-017 (Name), die Texte 1 bis 3 von 02-047, der Text von 02-053 Status 10. Die Einstellungen der Fachmann-Ebene sind bis auf 05-004
+nicht mit dem Display verglichen, ihre Nachkommastellen passen aber zu den Angaben der Regelung.

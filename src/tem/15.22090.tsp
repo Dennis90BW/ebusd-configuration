@@ -2158,10 +2158,11 @@ namespace _15 {
     @inherit(r)
     @ext(0x05, 0x84, 0x00, 0x4e)
     model HwcTempLegionellaProtection {
-      ...limits<temp10>;
+      ...limits<SIN>;
 
       /** Legionella protection or comfort hot water temperature */
-      value: temp10;
+      @unit("°C")
+      value: SIN;
     }
 
     /** Legionella protection temperature 05-004 */
@@ -2169,7 +2170,8 @@ namespace _15 {
     @ext(0x05, 0x84, 0x00, 0x4e)
     model HwcTempLegionellaProtectionWrite {
       /** Legionella protection or comfort hot water temperature */
-      value: temp10;
+      @unit("°C")
+      value: SIN;
     }
 
     /** Charging pump overrun mode 05-005 */
