@@ -32,9 +32,15 @@ Die Quelldatei heißt nach der Geräte-ID des PR-Autors (22090), `config/tem/15.
 
 1. Alte Konfiguration und Container-Einstellungen sichern.
 2. Geräte-ID prüfen: `docker exec ebusd ebusctl scan result`. Nur bei `ID=21481` wird die Datei geladen.
-3. Die Nachrichten heißen neu (Thema `ebusd/15/...`). Verlauf, Dashboards und Automationen hängen an den alten Entitäten.
+3. Die Nachrichten heißen neu (Thema `ebusd/<Bereich>/...`, z. B. `ebusd/Waermepumpe/EhpHotGasTemp`). Verlauf, Dashboards und Automationen hängen an den alten Entitäten.
 
 Schreibbefehle sind nicht als Home-Assistant-Entitäten freigegeben (`filter-direction = r|u`).
+
+## Namen in Home Assistant
+
+`localize.py` passt die erzeugte CSV an: ein Gerät je Displaybereich, Namen wie "00-072 Heissgastemperatur" und deutsche Statustexte.
+Die Quelle in `src/` bleibt englisch, damit sie zum PR passt. Der Feldkommentar von `value` und `hours` enthält den Gerätenamen,
+weil ebusd im Circuit keine Umlaute erlaubt.
 
 ## Abfragehäufigkeit
 
