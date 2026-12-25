@@ -370,6 +370,14 @@ model writeTemp10K {
   value: temp10K;
 }
 
+/** Percentage */
+model readPercent {
+  ...limits<SIN>;
+
+  @unit("%")
+  value: UIN;
+}
+
 /** Minutes */
 model readMinutes {
   ...limits<SIN>;

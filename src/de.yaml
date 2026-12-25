@@ -4266,7 +4266,6 @@ Temperature: Temperatur
 Temperature (divisor 10): Temperatur (Teiler 10)
 Temperature difference (divisor 10): Temperaturdifferenz (Teiler 10)
 Temperature (divisor 2): Temperatur (Teiler 2)
-compressor output, values 1/2 assumed from the maximum 2 reported by the manager: Stellgröße Verdichter, Werte 1/2 abgeleitet aus dem von der Regelung gemeldeten Maximum 2
 Hot water time program 05-061, write part 0 (assignment, write all parts 0..9 in this order): Zeitprogramm Warmwasser 05-061, Teil 0 schreiben (Zuordnung, alle Teile 0..9 in dieser Reihenfolge schreiben)
 Hot water time program 05-061, write part 1 (day programs, write all parts 0..9 in this order): Zeitprogramm Warmwasser 05-061, Teil 1 schreiben (Tagesprogramme, alle Teile 0..9 in dieser Reihenfolge schreiben)
 Hot water time program 05-061, write part 2 (day programs, write all parts 0..9 in this order): Zeitprogramm Warmwasser 05-061, Teil 2 schreiben (Tagesprogramme, alle Teile 0..9 in dieser Reihenfolge schreiben)
@@ -4369,3 +4368,14 @@ Flow rate (divisor 10) in one unsigned byte: Durchfluss (Teiler 10) in einem Byt
 Gradient (divisor 10) in one unsigned byte: Gradient (Teiler 10) in einem Byte ohne Vorzeichen
 Temperature in one signed byte: Temperatur in einem Byte mit Vorzeichen
 Temperature difference (divisor 10) in one signed byte: Temperaturdifferenz (Teiler 10) in einem Byte mit Vorzeichen
+screed drying program, the maximum reported by the manager is 2: Austrocknungsprogramm, das von der Regelung gemeldete Maximum ist 2
+Percentage: Prozentwert
+Manual defrost start 15-000: Abtaustart manuell 15-000
+Cooling and defrost valve 01-078: Kühl- Abtauventil 01-078
+Defrost frost protection request 01-082: Abtau Frostschutzanforderung 01-082
+Hot gas extraction valve 01-126: Ventil Heissgasauskopplung 01-126
+2nd heat generator application type 10-076: Applikationstyp Zusatzheizung 10-076
+2nd heat generator output 01-040: Zusatzheizung 01-040
+Hot water temperature priority mode 05-069: Warmwassertemperatur Vorzugsbetrieb 05-069
+Hot water temperature reduced mode 05-086: Spar Warmwassertemperatur 05-086
+Hot water pump request 01-064: Warmwasser Pumpenanforderung 01-064

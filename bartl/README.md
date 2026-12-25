@@ -17,6 +17,9 @@ direkt über den Display-Code gelesen, nicht über die Position im Menü. Eigene
 - Status Wärmepumpe: 10 Abtausperrzeit, 13 Abtauen 2, 14 Abtauen 3, 28 Minimale Auszeit
 - "Energie Reduktion" statt "Zwangsdrosselung"
 - 21-000, 21-001, 02-047, bei der Zusatzheizung 23-006 und 23-013 (Namen vom Display)
+- Relaisausgänge in Prozent statt Ein/Aus: 01-020, 01-022, 01-076, 01-077
+- neu vom Display: 01-040, 01-064, 01-078, 01-082, 01-126, 05-069, 05-086, 10-076, 15-000
+- auf Zugangslevel "User" lesbar statt nur "Expert": 01-022, 01-077, 03-002, 07-031 und bei der Zusatzheizung 09-007, 09-020, 09-075
 - 00-017 Anlagenrücklauf (Name vermutet, erscheint nicht am Display)
 
 Der Branch `tem-21481` enthält nur diese Quelländerungen und eignet sich als Beitrag zum PR.
@@ -40,5 +43,10 @@ Vergleicht den Display-Code jeder Antwort mit der Konfiguration und liest nur.
 
 Alle Soll-/Ist-Werte von Wärmepumpe, Zusatzheizung, Warmwasser, Heizkreis, Wärmemanager und Globalfunktionen stimmen mit dem
 Display überein. 02-040 und 02-041 zeigen auch dort -100 kW.
+
+Ebenso verglichen: Einstellungen, Konfiguration und Relaisausgänge aller sechs Bereiche. Bei den Zeitprogrammen wurde 03-061 (Mo bis Fr)
+verglichen, die übrigen haben denselben Aufbau. Der Kaskadenmanager (00-009, 01-009, 02-055, 11-076) zeigt nur Platzhalter und ist nicht enthalten.
+
+Die neuen und umgestellten Werte sind mit ebusd 26.1 simuliert, an der Anlage aber noch nicht gelesen.
 
 Offen: 00-017 (Name), die Texte 1 bis 3 von 02-047, der Text von 02-053 Status 10 und alle Einstellungen der Fachmann-Ebene.
