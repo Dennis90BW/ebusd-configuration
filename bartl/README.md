@@ -25,13 +25,31 @@ Die Regelung schickt in den meisten Antworten den Display-Code mit (Feld `tem_p`
 
 Das Skript liest nur und listet jede Nachricht, deren Code nicht zur Konfiguration passt.
 
+## An der Anlage bestätigt (25.12.2026, Zugangslevel "User Level")
+
+Alte und bisherige Fassung hatten mehrere Listenplätze falsch. Die Codes unten hat die Regelung selbst gemeldet.
+
+| ID | Vorher | Richtig |
+|---|---|---|
+| `7a810010` | 01-097 | 00-017, vermutlich Anlagenrücklauf |
+| `7a820010` | 00-107 | 01-097 |
+| `7a830010` | 01-107 | 00-107 Anlagetemperatur |
+| `7a840010` | 02-040 | 01-107 Anlagetemperatur Sollwert |
+| `7a850010` | 02-041 | 02-040 Heizleistung Heizbetrieb |
+| `7a860010` | 02-054 | 02-041 Heizleistung Warmwasser |
+| `7d850002` | 00-072 | 00-074 Verdampfer |
+| `7d8b0002` | 21-004 | 21-000, Bedeutung offen |
+| `78820000` | 00-007 | 00-004 Warmwasser |
+| `78870000` | 00-107 | 00-074 Verdampfer |
+
+Im Kommentar mit "Platz aus dem Wert erschlossen" oder "Platz vermutet" markierte Nachrichten prüft `check_codes.py`.
+
 ## Am Display prüfen
 
-| Nachricht | Code | Offene Frage |
-|---|---|---|
-| `EhpEvaporatorTemp` | 00-074 | Verdampfertemperatur statt Heissgas (00-072) |
-| `GlobalHotGasTemp` | 00-072 | Zeigt es wirklich Heissgas oder auch den Verdampfer? |
-| `HmHwSystemFlowSolltemp` | 01-097 | Eine Nachkommastelle richtig? |
-| `EhpLowPressureErrorDelay15037` | 15-037 | Alte Datei teilte durch 2, die neue nicht |
-| `HwcChargingTimeMax`, `HwcRechargingTimeMax` | 05-081, 05-082 | In der Quelle als "Prüfen!" markiert |
-| `HcApplicationType` | 07-076 | 1 = Pumpenkreis ohne Kühlung |
+| Code | Offene Frage |
+|---|---|
+| 00-017 | Wie heißt der Wert? |
+| 21-000 | Wie heißt der Wert? |
+| 02-040, 02-041 | Leistung: gemeldet werden 0 kW im Heizbetrieb und -100 kW |
+| 15-037 | Alte Datei teilte durch 2, die neue nicht |
+| 05-081, 05-082 | In der Quelle als "Prüfen!" markiert |

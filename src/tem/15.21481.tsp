@@ -570,23 +570,23 @@ namespace _15_21481 {
       temp: temp10;
     }
 
-    /** Wärmequelle Austrittstemperatur 00-070 */
+    /** Wärmequelle Eintrittstemperatur 00-071 (Platz aus dem Wert erschlossen) */
     @inherit(r)
     @ext(0x83, 0, 0x2)
-    model EhpSourceTempOutlet {
-      parameters: parameter_temp10;
-
-      /** Wärmequellen Austrittstemperatur vom Verdampfer */
-      temp: temp10;
-    }
-
-    /** Wärmequelle Eintrittstemperatur 00-071 */
-    @inherit(r)
-    @ext(0x84, 0, 0x2)
     model EhpSourceTempInlet {
       parameters: parameter_temp10;
 
       /** Wärmequellen Eintrittstemperatur zum Verdampfer */
+      temp: temp10;
+    }
+
+    /** Heissgastemperatur 00-072 (Platz aus dem Wert erschlossen) */
+    @inherit(r)
+    @ext(0x84, 0, 0x2)
+    model EhpHotGasTemp {
+      parameters: parameter_temp10;
+
+      /** Heissgastemperatur im Kältekreis */
       temp: temp10;
     }
 
@@ -651,7 +651,7 @@ namespace _15_21481 {
       count: HCD;
     }
 
-    /** Vorlauftemperatur separate WW Energiemessung 21-004 */
+    /** Vorlauftemperatur separate WW Energiemessung 21-000 (Name vermutet) */
     @inherit(r)
     @ext(0x8b, 0, 0x2)
     model EhpHwChargingFlowTemp {
@@ -1397,7 +1397,6 @@ namespace _15_21481 {
       parameters: parameter1;
       status: UIN;
     }
-
 
     /** Konfiguration Heissgasabschaltung 15-083 */
     @inherit(w)
@@ -3860,19 +3859,29 @@ namespace _15_21481 {
       temp: temp10;
     }
 
-    /** Anlage Sollwert Warmwasserbetrieb 01-097 */
+    /** Anlagenrücklauf 00-017 (Name vermutet) */
     @inherit(r)
     @ext(0x81, 0, 0x10)
-    model HmHwSystemFlowSolltemp {
+    model HmSystemReturnTemp {
       parameters: parameter_temp10;
 
-      /** Berechneter Sollwert für die Anlagenvorlauftemperatur Warmwasser Ladebetrieb */
+      /** Gleicher Wert wie returntemp im Broadcast 0801 */
       temp: temp10;
+    }
+
+    /** Anlage Sollwert Warmwasserbetrieb 01-097 */
+    @inherit(r)
+    @ext(0x82, 0, 0x10)
+    model HmHwSystemFlowSolltemp {
+      parameters: parameter_temp1;
+
+      /** Berechneter Sollwert für die Anlagenvorlauftemperatur Warmwasser Ladebetrieb */
+      temp: temp1;
     }
 
     /** Anlagetemperatur 00-107 */
     @inherit(r)
-    @ext(0x82, 0, 0x10)
+    @ext(0x83, 0, 0x10)
     model HmSystemFlowTemp {
       parameters: parameter_temp10;
 
@@ -3882,7 +3891,7 @@ namespace _15_21481 {
 
     /** Anlagetemperatur Sollwert 01-107 */
     @inherit(r)
-    @ext(0x83, 0, 0x10)
+    @ext(0x84, 0, 0x10)
     model HmSystemFlowTempSetpoint {
       parameters: parameter_temp10;
 
@@ -3892,7 +3901,7 @@ namespace _15_21481 {
 
     /** Heizleistung Heizbetrieb 02-040 */
     @inherit(r)
-    @ext(0x84, 0, 0x10)
+    @ext(0x85, 0, 0x10)
     model HmHeatingOutput {
       parameters: parameter1_10;
 
@@ -3904,7 +3913,7 @@ namespace _15_21481 {
 
     /** Heizleistung Warmwasser 02-041 */
     @inherit(r)
-    @ext(0x85, 0, 0x10)
+    @ext(0x86, 0, 0x10)
     model HmHwOutput {
       parameters: parameter1_10;
 
@@ -3914,9 +3923,9 @@ namespace _15_21481 {
       power: SIN;
     }
 
-    /** Status Wärmemanager 02-054 */
+    /** Status Wärmemanager 02-054 (Platz vermutet) */
     @inherit(r)
-    @ext(0x86, 0, 0x10)
+    @ext(0x87, 0, 0x10)
     model HmOperatingState {
       parameters: parameter1;
 
@@ -4500,9 +4509,9 @@ namespace _15_21481 {
     @base(0x6, 0x21, 0x78)
     model r {}
 
-    /** Aussentemperatur 00-000 */
+    /** Aussentemperatur 00-000 (Platz aus dem Wert erschlossen) */
     @inherit(r)
-    @ext(0x80, 0, 0)
+    @ext(0x81, 0, 0)
     model GlobalOutsideTemp {
       parameters: parameter_temp10;
 
@@ -4512,7 +4521,7 @@ namespace _15_21481 {
 
     /** Warmwassertemperatur 00-004 */
     @inherit(r)
-    @ext(0x81, 0, 0)
+    @ext(0x82, 0, 0)
     model GlobalHwTempActual {
       parameters: parameter1;
 
@@ -4520,9 +4529,9 @@ namespace _15_21481 {
       temp: temp10;
     }
 
-    /** Vorlauftemperatur Wärmeerzeuger 00-007 */
+    /** Vorlauftemperatur Wärmeerzeuger 00-007 (Platz aus dem Wert erschlossen) */
     @inherit(r)
-    @ext(0x82, 0, 0)
+    @ext(0x83, 0, 0)
     model GlobalEhpFlowTempActual {
       parameters: parameter_temp10;
 
@@ -4530,23 +4539,13 @@ namespace _15_21481 {
       temp: temp10;
     }
 
-    /** Rücklauftemperatur Wärmeerzeuger 00-008 */
+    /** Rücklauftemperatur Wärmeerzeuger 00-008 (Platz aus dem Wert erschlossen) */
     @inherit(r)
-    @ext(0x83, 0, 0)
+    @ext(0x84, 0, 0)
     model GlobalEhpReturnTempActual {
       parameters: parameter_temp10;
 
       /** Wärmeerzeuger Rücklauftemperatur */
-      temp: temp10;
-    }
-
-    /** Wärmequelle Austrittstemperatur 00-070 */
-    @inherit(r)
-    @ext(0x84, 0, 0)
-    model GlobalSourceTempOutlet {
-      parameters: parameter_temp10;
-
-      /** Wärmequellen Austrittstemperatur vom Verdampfer */
       temp: temp10;
     }
 
@@ -4570,9 +4569,19 @@ namespace _15_21481 {
       temp: temp10;
     }
 
-    /** Anlagetemperatur 00-107 */
+    /** Verdampfertemperatur 00-074 */
     @inherit(r)
     @ext(0x87, 0, 0)
+    model GlobalEvaporatorTemp {
+      parameters: parameter_temp10;
+
+      /** Verdampfertemperatur im Kältekreis */
+      temp: temp10;
+    }
+
+    /** Anlagetemperatur 00-107 (Platz aus dem Wert erschlossen) */
+    @inherit(r)
+    @ext(0x88, 0, 0)
     model GlobalSystemFlowTemp {
       parameters: parameter_temp10;
 
@@ -4580,9 +4589,9 @@ namespace _15_21481 {
       temp: temp10;
     }
 
-    /** Anlagetemperatur Sollwert 01-107 */
+    /** Anlagetemperatur Sollwert 01-107 (Platz vermutet) */
     @inherit(r)
-    @ext(0x88, 0, 0)
+    @ext(0x89, 0, 0)
     model GlobalSystemFlowTempSetpoint {
       parameters: parameter_temp10;
 
