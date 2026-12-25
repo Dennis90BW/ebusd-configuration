@@ -3936,6 +3936,11 @@ Diverter valve passive cooling 01-086: Umlenkventil Passiv Kühlung 01-086
 Output for the passive cooling diverter valve: Stellgröße für das Umlenkventil Passivkühlung
 Evaporator temperature 00-074: Verdampfertemperatur 00-074
 Flow temperature energy metering 21-000: Vorlauftemperatur Energiemessung 21-000
+Return temperature energy metering 21-001: Rücklauftemperatur Energiemessung 21-001
+Global functions state 02-047: Status Globalfunktionen 02-047
+Global functions state: Status Globalfunktionen
+2nd heat generator hot water energy kWh part 23-006: Warmwasserenergie 2. Wärmeerzeuger kWh-Anteil 23-006
+2nd heat generator hot water energy MWh part 23-013: Warmwasserenergie 2. Wärmeerzeuger MWh-Anteil 23-013
 Same value as the heat generator flow temperature on WP Eco 6 LI-C/HG: Gleicher Wert wie die Wärmeerzeuger Vorlauftemperatur bei WP Eco 6 LI-C/HG
 System return temperature 00-017: Anlagenrücklauftemperatur 00-017
 Same value as returntemp in broadcast 0801: Gleicher Wert wie returntemp im Broadcast 0801

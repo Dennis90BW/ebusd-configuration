@@ -16,7 +16,8 @@ direkt über den Display-Code gelesen, nicht über die Position im Menü. Eigene
 
 - Status Wärmepumpe: 10 Abtausperrzeit, 13 Abtauen 2, 14 Abtauen 3, 28 Minimale Auszeit
 - "Energie Reduktion" statt "Zwangsdrosselung"
-- 00-017 Anlagenrücklauf und 21-000 Vorlauf Energiemessung (beide Namen vermutet)
+- 21-000, 21-001, 02-047, bei der Zusatzheizung 23-006 und 23-013 (Namen vom Display)
+- 00-017 Anlagenrücklauf (Name vermutet, erscheint nicht am Display)
 
 Der Branch `tem-21481` enthält nur diese Quelländerungen und eignet sich als Beitrag zum PR.
 Die Quelldatei heißt nach der Geräte-ID des PR-Autors (22090), `config/tem/15.21481.csv` ist dieselbe Definition unter der eigenen ID.
@@ -35,10 +36,9 @@ Schreibbefehle sind nicht als Home-Assistant-Entitäten freigegeben (`filter-dir
 
 Vergleicht den Display-Code jeder Antwort mit der Konfiguration und liest nur.
 
-## Am Display prüfen
+## Am Display geprüft (25.12.2026)
 
-| Code | Offene Frage |
-|---|---|
-| 00-017, 21-000 | Wie heißen die Werte? |
-| 02-040, 02-041 | Gemeldet werden 0 kW im Heizbetrieb und -100 kW. Zeigt das Display dasselbe? |
-| 02-053 | Heißt Status 10 "Abtausperrzeit"? |
+Alle Soll-/Ist-Werte von Wärmepumpe, Zusatzheizung, Warmwasser, Heizkreis, Wärmemanager und Globalfunktionen stimmen mit dem
+Display überein. 02-040 und 02-041 zeigen auch dort -100 kW.
+
+Offen: 00-017 (Name), die Texte 1 bis 3 von 02-047, der Text von 02-053 Status 10 und alle Einstellungen der Fachmann-Ebene.
