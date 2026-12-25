@@ -4376,3 +4376,4 @@ Hot gas extraction valve 01-126: Ventil Heissgasauskopplung 01-126
 Hot water temperature priority mode 05-069: Warmwassertemperatur Vorzugsbetrieb 05-069
 Hot water temperature reduced mode 05-086: Spar Warmwassertemperatur 05-086
 Hot water pump request 01-064: Warmwasser Pumpenanforderung 01-064
+values 15..27 and 29..38 are taken from an Ochsner TERRA DX (ID 24849): Werte 15..27 und 29..38 stammen von einer Ochsner TERRA DX (ID 24849)
