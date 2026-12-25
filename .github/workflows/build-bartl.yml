@@ -1,0 +1,50 @@
+name: Bartl-Konfiguration bauen
+
+# Läuft bei jeder Änderung an den Quellen: übersetzt sie in CSV, prüft das
+# Ergebnis mit ebusd und legt es in bartl/config ab.
+on:
+  push:
+    branches: [bartl-21481]
+    paths:
+      - "src/**"
+      - "package.json"
+      - "bartl/update-config.sh"
+      - ".github/workflows/build-bartl.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-bartl
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: CSV erzeugen
+        run: ./bartl/update-config.sh
+
+      - name: Mit ebusd prüfen
+        run: |
+          docker run --rm -v "$PWD/bartl/config:/config:ro" john30/ebusd:v26.1 \
+            --checkconfig --scanconfig --configpath=/config --inject=stop \
+            3115070400/0a10323134383101000100 2>&1 | tee check.log
+          grep -q 'read scan config file tem/15.21481.csv for ID "21481"' check.log
+          ! grep -qi 'error' check.log
+
+      - name: Geänderte CSV speichern
+        run: |
+          git add bartl/config
+          if git diff --cached --quiet; then
+            echo "CSV ist bereits aktuell"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "CSV neu erzeugt"
+            git push
+          fi

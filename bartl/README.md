@@ -4,7 +4,7 @@
 - `mqtt-hassio.cfg` MQTT-Discovery für Home Assistant mit fester Nachrichtenliste
 - `docker-compose.example.yaml` Vorlage für den Container
 - `check_codes.py` prüft die Zuordnung an der laufenden Anlage
-- `update-config.sh` erzeugt `config/` nach Änderungen an den `.tsp`-Dateien neu
+- `update-config.sh` erzeugt `config/` neu. Das übernimmt auf GitHub der Workflow `build-bartl.yml` nach jeder Änderung in `src/`
 
 **Stand:** in ebusd 26.1 geladen und mit simuliertem Scan geprüft, noch nicht an der Anlage.
 
