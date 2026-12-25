@@ -223,7 +223,7 @@ namespace _15 {
   }
 
   enum Values_EhpExternalLock {
-    inverted: -1,
+    inverted: 0xff,
     unlocked: 0,
     locked: 1,
   }
