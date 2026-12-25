@@ -6,7 +6,8 @@
 - `check_codes.py` prüft die Zuordnung an der laufenden Anlage
 - `update-config.sh` erzeugt `config/` neu. Das übernimmt auf GitHub der Workflow `build-bartl.yml` nach jeder Änderung in `src/`
 
-**Stand:** in ebusd 26.1 geladen und mit simuliertem Gerät geprüft, noch nicht an der Anlage.
+**Stand 25.12.2026:** läuft an der Anlage (ID 21481, SW 0594, HW 0102) mit ebusd 26.1. Auf Zugangslevel "User" melden 83 von 88
+Werten den erwarteten Display-Code. Fünf gibt es an der Anlage nicht (Antwort 31-127): 01-086, 02-062, 02-063, 02-064, 03-013.
 
 ## Grundlage
 
