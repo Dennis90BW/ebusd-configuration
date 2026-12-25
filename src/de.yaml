@@ -3931,7 +3931,6 @@ Heat pump application type 15-006: Applikationstyp Wärmepumpe 15-006
 Loads a predefined parameter set for the heat pump function: Damit kann ein vordefinierter Parametersatz für die Wärmepumpenfunktion
   geladen werden
 Compressor 01-076: Verdichter 01-076
-Output for the compressor: Stellgröße für den Verdichter
 Diverter valve passive cooling 01-086: Umlenkventil Passiv Kühlung 01-086
 Output for the passive cooling diverter valve: Stellgröße für das Umlenkventil Passivkühlung
 Evaporator temperature 00-074: Verdampfertemperatur 00-074
@@ -3943,7 +3942,7 @@ Global functions state: Status Globalfunktionen
 2nd heat generator hot water energy MWh part 23-013: Warmwasserenergie 2. Wärmeerzeuger MWh-Anteil 23-013
 Same value as the heat generator flow temperature on WP Eco 6 LI-C/HG: Gleicher Wert wie die Wärmeerzeuger Vorlauftemperatur bei WP Eco 6 LI-C/HG
 System return temperature 00-017: Anlagenrücklauftemperatur 00-017
-Same value as returntemp in broadcast 0801: Gleicher Wert wie returntemp im Broadcast 0801
+'Same value as returntemp in broadcast 0801, no value seen while the heat pump is off': 'Gleicher Wert wie returntemp im Broadcast 0801, bei abgeschalteter Wärmepumpe kein Wert gesehen'
 Successful defrost cycles 02-062: Erfolgreiche Abtauzyklen 02-062
 Failed defrost cycles 02-063: Erfolglose Abtauzyklen 02-063
 DT reference 1 02-064: DT Referenz 1 02-064
@@ -4026,7 +4025,6 @@ Flow rate separate hot water charging 17-016: Durchfluss separate Warmwasser Lad
 Heat generator pump power share for COP 17-017: WEP Leistungsanteil für COP Bestimmung 17-017
 Heat source pump power share for COP 17-018: WQP Leistungsanteil für COP Bestimmung 17-018
 Heat generator pump 01-022: Pumpe Wärmeerzeuger 01-022
-Output for the heat generator pump: Stellgröße für die Wärmeerzeugerpumpe
 Heat source pump 01-077: Pumpe Wärmequelle 01-077
 2nd heat generator (e.g. electric heater): 2. Wärmeerzeuger (z. B. Heizstab)
 2nd heat generator state 02-053: Status 2. Wärmeerzeuger 02-053
@@ -4152,7 +4150,6 @@ Comfort adjustment 03-058: Behaglichkeit 03-058
 Manual mode setpoint 07-009: Solltemperatur Handbetrieb 07-009
 Heating circuit application type 07-076: Applikationstyp Heizkreis 07-076
 Heating circuit pump 01-020: Heizkreispumpe 01-020
-Output for a heating circuit pump: Stellgröße für eine Heizkreispumpe
 Mixer 01-021: Mischer 01-021
 Output for a heating circuit mixing valve: Stellgröße für ein Heizkreis Mischventil
 Heating circuit holidays 03-071: Ferien Heizkreis 03-071

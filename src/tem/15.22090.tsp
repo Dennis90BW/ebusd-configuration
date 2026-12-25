@@ -3262,7 +3262,7 @@ namespace _15 {
     model HmSystemReturnTemp {
       ...limits<temp10>;
 
-      /** Same value as returntemp in broadcast 0801 */
+      /** Same value as returntemp in broadcast 0801, no value seen while the heat pump is off */
       value: temp10;
     }
 

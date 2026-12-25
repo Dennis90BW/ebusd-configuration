@@ -25,7 +25,7 @@ direkt über den Display-Code gelesen, nicht über die Position im Menü. Eigene
 - auf Zugangslevel "User" lesbar statt nur "Expert": 01-022, 01-077, 03-002, 07-031 und bei der Zusatzheizung 09-007, 09-020, 09-075
 - 00-017 Anlagenrücklauf (Name vermutet, erscheint nicht am Display)
 
-Der Branch `tem-21481` enthält nur diese Quelländerungen und eignet sich als Beitrag zum PR.
+Der Branch `tem-wp-eco-6-li-c` enthält nur diese Quelländerungen und eignet sich als Beitrag zum PR.
 Die Quelldatei heißt nach der Geräte-ID des PR-Autors (22090), `config/tem/15.21481.csv` ist dieselbe Definition unter der eigenen ID.
 
 ## Vor dem Umstieg
