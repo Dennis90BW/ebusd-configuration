@@ -36,6 +36,11 @@ Die Quelldatei heißt nach der Geräte-ID des PR-Autors (22090), `config/tem/15.
 
 Schreibbefehle sind nicht als Home-Assistant-Entitäten freigegeben (`filter-direction = r|u`).
 
+## Abfragehäufigkeit
+
+ebusd fragt alle Werte der Nachrichtenliste selbst ab, eine Automation mit `/get` ist nicht nötig. Die Stufen stehen in
+`poll-priority.txt`, alles Übrige hat Stufe 9 (`filter-seen` in `mqtt-hassio.cfg`). Dazu gehört `EBUSD_POLLINTERVAL=1` am Container.
+
 ## Zuordnung prüfen
 
     python3 check_codes.py <ebusd-Host>

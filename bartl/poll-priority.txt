@@ -1,0 +1,32 @@
+# Abfragehäufigkeit: kleinere Zahl = öfter (1 bis 9). Alles andere fragt ebusd mit
+# filter-seen aus mqtt-hassio.cfg ab (9, am seltensten).
+1 EhpCompressor
+1 EhpOperatingState
+1 EhpEvaporatorTemp
+1 EhpHotGasTemp
+1 EhpFlowTempActual
+1 EhpReturnTempActual
+1 EhpSourcePump
+1 EhpPump
+4 EhpSourceTempInlet
+4 EhpHwChargingFlowTemp
+4 EhpFlowTempSetpoint
+4 EhpEnergyMeterFlowTemp
+4 EhpEnergyMeterReturnTemp
+4 EhpDefrostValve
+4 EhpDefrostFrostProtection
+4 EhpHotGasValve
+4 HcFlowTempActual
+4 HcOperatingState
+4 HcPump
+4 HcMixer
+4 HwcTempActual
+4 HwcOperatingState
+4 HwcPumpRequest
+4 HwcChargingPump
+4 HmOperatingState
+4 HmSystemFlowTemp
+4 HmSystemReturnTemp
+4 HmBufferTempTop
+4 ZhOperatingState
+4 ZhOutput

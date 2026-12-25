@@ -10,7 +10,7 @@ circuit = sys.argv[3] if len(sys.argv) > 3 else "15"
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config/tem/15.21481.csv")
 expected = {}
 for row in csv.reader(open(path, encoding="utf-8")):
-    if len(row) < 12 or row[0].startswith("*") or not re.fullmatch(r"(\[.*\])?r", row[0]):
+    if len(row) < 12 or row[0].startswith("*") or not re.fullmatch(r"(\[.*\])?r\d?", row[0]):
         continue
     code = re.search(r"\b(\d\d-\d{3})\b", row[4])
     if code and row[9] == "tem_p":

@@ -18,6 +18,7 @@ services:
     environment:
       EBUSD_DEVICE: "<wie bisher, z. B. ens:192.168.178.50:9999 oder ens:/dev/ttyACM0>"
       EBUSD_CONFIGPATH: "/bartl/config"
+      EBUSD_POLLINTERVAL: 1
       EBUSD_MQTTHOST: "<Broker>"
       EBUSD_MQTTPORT: 1883
       EBUSD_MQTTUSER: "${MQTT_USER}"
