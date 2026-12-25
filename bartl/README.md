@@ -3,6 +3,7 @@
 - `config/` fertige CSV-Dateien für ebusd, erzeugt aus `src/tem/15.21481.tsp`
 - `mqtt-hassio.cfg` MQTT-Discovery für Home Assistant mit fester Nachrichtenliste
 - `docker-compose.example.yaml` Vorlage für den Container
+- `check_codes.py` prüft die Zuordnung an der laufenden Anlage
 - `update-config.sh` erzeugt `config/` nach Änderungen an den `.tsp`-Dateien neu
 
 **Stand:** in ebusd 26.1 geladen und mit simuliertem Scan geprüft, noch nicht an der Anlage.
@@ -15,6 +16,14 @@
    Automationen hängen an den alten.
 
 Schreibbefehle sind nicht als Home-Assistant-Entitäten freigegeben (`filter-direction = r|u`).
+
+## Zuordnung automatisch prüfen
+
+Die Regelung schickt in den meisten Antworten den Display-Code mit (Feld `tem_p`, z. B. `00-074`). Nach dem Umstieg:
+
+    python3 check_codes.py <ebusd-Host> 8888
+
+Das Skript liest nur und listet jede Nachricht, deren Code nicht zur Konfiguration passt.
 
 ## Am Display prüfen
 
