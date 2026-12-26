@@ -3727,6 +3727,11 @@ namespace _15 {
     @base(0x06, 0x21)
     model r {}
 
+    /** default *r for block reads (0622) */
+    @zz(0x15)
+    @base(0x06, 0x22)
+    model r22 {}
+
     /** Global functions state 02-047 */
     @inherit(r)
     @ext(0x02, 0xaf, 0x00, 0x40)
@@ -3827,6 +3832,39 @@ namespace _15 {
     @inherit(r)
     @ext(0x04, 0xde, 0x00, 0x40)
     model GlobalIdNumberSoftware is readNumber;
+
+    /** Fault 1 02-090 */
+    @inherit(r22)
+    @ext(0x02, 0xda, 0x00, 0x40)
+    @chain(
+      10,
+      #[0x02, 0xda, 0x01, 0x40],
+      #[0x02, 0xda, 0x02, 0x40],
+      #[0x02, 0xda, 0x03, 0x40]
+    )
+    model GlobalFaultHistory1 is faultEntry;
+
+    /** Fault 2 02-090 */
+    @inherit(r22)
+    @ext(0x02, 0xda, 0x10, 0x40)
+    @chain(
+      10,
+      #[0x02, 0xda, 0x11, 0x40],
+      #[0x02, 0xda, 0x12, 0x40],
+      #[0x02, 0xda, 0x13, 0x40]
+    )
+    model GlobalFaultHistory2 is faultEntry;
+
+    /** Fault 3 02-090 */
+    @inherit(r22)
+    @ext(0x02, 0xda, 0x20, 0x40)
+    @chain(
+      10,
+      #[0x02, 0xda, 0x21, 0x40],
+      #[0x02, 0xda, 0x22, 0x40],
+      #[0x02, 0xda, 0x23, 0x40]
+    )
+    model GlobalFaultHistory3 is faultEntry;
 
     /** Collective fault 01-099 */
     @inherit(r)
