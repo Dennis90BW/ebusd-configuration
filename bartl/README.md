@@ -52,7 +52,11 @@ Applikationstypen, Wärmeerzeuger, Passwort und Legionellenschutz. An der Anlage
 ## Abfragehäufigkeit
 
 ebusd fragt alle Werte der Nachrichtenliste selbst ab, eine Automation mit `/get` ist nicht nötig. Die Stufen stehen in
-`poll-priority.txt`, alles Übrige hat Stufe 9 (`filter-seen` in `mqtt-hassio.cfg`). Dazu gehört `EBUSD_POLLINTERVAL=1` am Container.
+`poll-priority.txt`, alles Übrige hat Stufe 9 (`filter-seen` in `mqtt-hassio.cfg`). 
+Stufe 0 ist die schnelle Gruppe: Alle acht Werte kommen direkt hintereinander in festem Takt. Das kann nur ebusd aus
+[Dennis90BW/ebusd](https://github.com/Dennis90BW/ebusd/tree/fast-poll-group) (Image `ghcr.io/dennis90bw/ebusd:26.1-fastpoll`) mit
+`EBUSD_FASTPOLLGROUPINTERVAL=15` und `EBUSD_POLLINTERVAL=2`. Das normale ebusd lädt die CSV auch, fragt Stufe 0 aber nur selten ab.
+Dort in `poll-priority.txt` und CSV wieder Stufe 1 (`r1`) eintragen und `EBUSD_POLLINTERVAL=1` setzen.
 
 ## Zuordnung prüfen
 

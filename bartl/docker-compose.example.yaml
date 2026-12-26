@@ -2,7 +2,7 @@
 # MQTT_USER und MQTT_PASS in eine Datei .env daneben schreiben.
 services:
   ebusd:
-    image: john30/ebusd:v26.1
+    image: ghcr.io/dennis90bw/ebusd:26.1-fastpoll  # john30/ebusd:v26.1 mit schneller Abfragegruppe
     container_name: ebusd
     # Geräte erkennen und danach die passende CSV laden
     command: ["--scanconfig"]
@@ -18,7 +18,8 @@ services:
     environment:
       EBUSD_DEVICE: "<wie bisher, z. B. ens:192.168.178.50:9999 oder ens:/dev/ttyACM0>"
       EBUSD_CONFIGPATH: "/bartl/config"
-      EBUSD_POLLINTERVAL: 1
+      EBUSD_POLLINTERVAL: 2
+      EBUSD_FASTPOLLGROUPINTERVAL: 15
       EBUSD_MQTTHOST: "<Broker>"
       EBUSD_MQTTPORT: 1883
       EBUSD_MQTTUSER: "${MQTT_USER}"

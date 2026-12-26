@@ -1,13 +1,14 @@
-# Abfragehäufigkeit: kleinere Zahl = öfter (1 bis 9). Alles andere fragt ebusd mit
+# Abfragehäufigkeit: 0 = schnelle Gruppe (alle zusammen, EBUSD_FASTPOLLGROUPINTERVAL), sonst kleinere Zahl = öfter (1 bis 9).
+# Stufe 0 braucht ebusd aus Dennis90BW/ebusd (Branch docker-image), sonst wird sie nur selten abgefragt. Alles andere fragt ebusd mit
 # filter-seen aus mqtt-hassio.cfg ab (9, am seltensten).
-1 EhpCompressor
-1 EhpOperatingState
-1 EhpEvaporatorTemp
-1 EhpHotGasTemp
-1 EhpFlowTempActual
-1 EhpReturnTempActual
-1 EhpSourcePump
-1 EhpPump
+0 EhpCompressor
+0 EhpOperatingState
+0 EhpEvaporatorTemp
+0 EhpHotGasTemp
+0 EhpFlowTempActual
+0 EhpReturnTempActual
+0 EhpSourcePump
+0 EhpPump
 4 EhpSourceTempInlet
 4 EhpHwChargingFlowTemp
 4 EhpFlowTempSetpoint
