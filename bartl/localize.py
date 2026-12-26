@@ -34,6 +34,27 @@ STATES = {
   "HmOperatingState": dict(heating="Heizen", cooling="Kühlen"),
   "GlobalOperatingState": dict(normal="Normalbetrieb"),
 }
+FAULTS = dict(none="Keine Störung", source_pressure="Wasserdruck Wärmequelle",
+  source_frost_protection="Frostschutz Wärmequelle", source_pump_motor_protection="Motorschutz Wärmequellenpumpe",
+  low_pressure="Niederdruck", high_pressure="Hochdruck", heat_generator_flow_sensor_6="Vorlauffühler Wärmeerzeuger",
+  condenser_frost_protection="Frostschutz Kondensator", defrost="Abtaubetrieb", compressor_motor_protection="Motorschutz Verdichter",
+  phase_monitoring="Phasenüberwachung", hot_water_frost_protection="Frostschutz Warmwasser", hot_gas="Heissgas",
+  exhaust_gas_pressure="Abgasdruck", low_pressure_sensor="Niederdruck durch Sensor", high_pressure_sensor="Hochdruck durch Sensor",
+  flow_rate="Durchflussstörung", pressure_switch="Druckschalter", bus_remote_control="Busstörung Fernbedienung",
+  flow_temp_deviation_1="Abweichung Vorlauf", flow_temp_deviation_2="Abweichung Vorlauf 2",
+  hot_water_temp_deviation="Abweichung Warmwasser", no_heat_generator_flow="Kein Durchfluss Wärmeerzeuger",
+  external_heat_pump="Externe Störung Wärmepumpe", external_heat_generator="Externe Störung Wärmeerzeugerpumpe",
+  heat_generator_flow_sensor="Vorlauffühler Wärmeerzeuger", hot_water_sensor="Fühler Warmwasser", outside_sensor="Aussenfühler",
+  heating_flow_sensor="Vorlauffühler Heizung", system_sensor="Anlagenfühler", buffer_off_sensor="Abschaltfühler Puffer",
+  room_sensor="Raumfühler", heat_generator_return_sensor="Rücklauffühler Wärmeerzeuger", source_flow_sensor="Vorlauffühler Wärmequelle",
+  source_return_sensor="Rücklauffühler Wärmequelle", suction_gas_sensor="Sauggasfühler", evaporator_sensor="Verdampferfühler",
+  condenser_sensor="Kondensatorfühler", hot_gas_sensor="Heissgasfühler", evaporator_sensor_water="Verdampferfühler Wasser",
+  free_cooling_flow_sensor="Vorlauffühler Freecooling", heat_generator_flow_rate_sensor="Durchflussfühler Wärmeerzeuger")
+for n in range(1, 9):
+    FAULTS[f"bus_heat_generator_{n}"] = f"Busstörung Wärmeerzeuger {n}"
+    FAULTS[f"heat_generator_{n}"] = f"Störung Wärmeerzeuger {n}"
+for n in range(1, 4):
+    STATES[f"GlobalFaultHistory{n}"] = FAULTS
 # Nur diese Schreibbefehle bleiben aktiv, alle anderen stehen auskommentiert in der CSV.
 # Bewusst gesperrt: Fachmann-Werte, Applikationstypen, Wärmeerzeuger, Passwort, Legionellenschutz.
 WRITE = set("""HwcOperatingModeWrite HwcComfortTempSetpointWrite HcRoomProtectionTempWrite
@@ -73,11 +94,11 @@ for r in rows:
         r[4] = c[2] + " " + text
     if m[2] == "r":  # der Feldkommentar liefert Home Assistant den Gerätenamen (%comment in mqtt-hassio.cfg)
         for i, x in enumerate(r):
-            if i > 8 and x in ("value", "hours") and i + 5 <= len(r) and r[i + 1] == "":
+            if i > 8 and x in ("value", "hours", "code") and i + 5 <= len(r) and r[i + 1] == "":
                 r[i + 5:i + 6] = [area]
     base = name[:-5] if name.endswith("Write") else name
     for i, x in enumerate(r):
-        if i < 9 or x != "value" or i + 3 >= len(r) or "=" not in r[i + 3]:
+        if i < 9 or x not in ("value", "code") or i + 3 >= len(r) or "=" not in r[i + 3]:
             continue
         items = [v.split("=", 1) for v in r[i + 3].split(";")]
         if [v[1] for v in items] == ["off", "on"]:
@@ -88,17 +109,13 @@ for r in rows:
             continue
         for v in items:
             if v[1] not in table: fail(f"kein deutscher Text für {name}: {v[1]}")
-        r[i + 3] = ";".join(f"{v[0]}={table[v[1]]}" for v in items)
+        # beim Störcode steht die Nummer mit im Text, weil das Display nur sie zeigt
+        r[i + 3] = ";".join(f"{v[0]}={table[v[1]]}" + (f" ({v[0]})" if x == "code" and v[0] != "0" else "") for v in items)
 if set(prio) - found: fail("unbekannt in poll-priority.txt: " + ", ".join(sorted(set(prio) - found)))
 for r in rows:
     if r and re.fullmatch(r"(?:\[.*\])?w", r[0]):
         if r[3] in WRITE: active.add(r[3])
         else: r[0] = "#" + r[0]
-# Rohdaten der letzten drei Störungen (02-090), vorläufig zum Entschlüsseln des Formats
-for entry in range(3):
-    for block in range(4):
-        rows.append(["r9", "Globalfunktionen", "", f"RawErrorHistory{entry + 1}Block{block}", f"02-090 Störung {entry + 1} Block {block} (Rohdaten)",
-                     "", "15", "0622", f"02da{entry * 16 + block:02x}40", "value", "", "HEX:*", "", "", ""])
 if WRITE - active: fail("unbekannt in WRITE: " + ", ".join(sorted(WRITE - active)))
 out = io.StringIO(); csv.writer(out, lineterminator="\n").writerows(rows)
 open(path, "w", encoding="utf-8").write(out.getvalue())

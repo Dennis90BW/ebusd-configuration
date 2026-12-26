@@ -460,3 +460,138 @@ model writePart10 {
 model writePart4 {
   @maxLength(4) value: HEX;
 }
+
+/** Fault codes (from the TEM SE 6024 WPC installer manual, chapter 5.21) */
+enum Values_faultCode {
+  none: 0,
+  source_pressure: 1,
+  source_frost_protection: 2,
+  source_pump_motor_protection: 3,
+  low_pressure: 4,
+  high_pressure: 5,
+  heat_generator_flow_sensor_6: 6,
+  condenser_frost_protection: 8,
+  defrost: 9,
+  compressor_motor_protection: 10,
+  phase_monitoring: 11,
+  hot_water_frost_protection: 15,
+  hot_gas: 16,
+  exhaust_gas_pressure: 17,
+  low_pressure_sensor: 18,
+  high_pressure_sensor: 19,
+  flow_rate: 20,
+  pressure_switch: 22,
+  bus_heat_generator_1: 30,
+  bus_heat_generator_2: 31,
+  bus_heat_generator_3: 32,
+  bus_heat_generator_4: 33,
+  bus_heat_generator_5: 34,
+  bus_heat_generator_6: 35,
+  bus_heat_generator_7: 36,
+  bus_heat_generator_8: 37,
+  bus_remote_control: 42,
+  flow_temp_deviation_1: 50,
+  flow_temp_deviation_2: 51,
+  hot_water_temp_deviation: 52,
+  no_heat_generator_flow: 87,
+  heat_generator_1: 90,
+  heat_generator_2: 91,
+  heat_generator_3: 92,
+  heat_generator_4: 93,
+  heat_generator_5: 94,
+  heat_generator_6: 95,
+  heat_generator_7: 96,
+  heat_generator_8: 97,
+  external_heat_pump: 104,
+  external_heat_generator: 105,
+  heat_generator_flow_sensor: 114,
+  hot_water_sensor: 115,
+  outside_sensor: 116,
+  heating_flow_sensor: 117,
+  system_sensor: 118,
+  buffer_off_sensor: 120,
+  room_sensor: 122,
+  heat_generator_return_sensor: 124,
+  source_flow_sensor: 129,
+  source_return_sensor: 130,
+  suction_gas_sensor: 131,
+  evaporator_sensor: 132,
+  condenser_sensor: 133,
+  hot_gas_sensor: 134,
+  evaporator_sensor_water: 135,
+  free_cooling_flow_sensor: 136,
+  heat_generator_flow_rate_sensor: 150,
+}
+
+/** Entry of the fault history 02-090 */
+model faultEntry {
+  /** Fault source (1 = heat pump) */
+  source: UCH;
+
+  /** Fault code */
+  @values(Values_faultCode)
+  code: UCH;
+
+  /** Fault date */
+  date: temdate;
+
+  /** Fault time as minutes since Monday 00:00 */
+  @unit("min")
+  weekminutes: UIN;
+
+  /** Heat pump state at the fault, see 02-053 */
+  state: UCH;
+
+  /** TA: outside temperature */
+  ta: temp10;
+
+  /** THV 2: heating circuit 2 flow temperature */
+  thv2: temp10;
+
+  /** TPO: buffer top temperature */
+  tpo: temp10;
+
+  /** TB: hot water temperature */
+  tb: temp10;
+
+  /** TWV 1: heat pump flow temperature */
+  twv1: temp10;
+
+  /** TWR 1: heat pump return temperature */
+  twr1: temp10;
+
+  /** TWE: heat source inlet temperature */
+  twe: temp10;
+
+  /** TWA: heat source outlet temperature */
+  twa: temp10;
+
+  /** TPV: passive cooling flow temperature */
+  tpv: temp10;
+
+  /** TVD: evaporator temperature */
+  tvd: temp10;
+
+  /** TSG: suction gas temperature */
+  tsg: temp10;
+
+  /** THG: hot gas temperature */
+  thg: temp10;
+
+  /** SW: analog setpoint input */
+  sw: temp10;
+
+  /** PND: suction gas pressure */
+  @unit("bar")
+  pnd: num10;
+
+  /** PHD: hot gas pressure */
+  @unit("bar")
+  phd: num10;
+
+  /** TKA: condenser outlet temperature */
+  tka: temp10;
+
+  /** low byte of TVD WW, the high byte is not part of the four blocks */
+  @maxLength(1) ign: IGN;
+}

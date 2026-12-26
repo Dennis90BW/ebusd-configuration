@@ -76,3 +76,9 @@ Die neuen und umgestellten Werte sind mit ebusd 26.1 simuliert, an der Anlage ab
 
 Offen: 00-017 (Name), die Texte 1 bis 3 von 02-047, der Text von 02-053 Status 10. Die Einstellungen der Fachmann-Ebene sind bis auf 05-004
 nicht mit dem Display verglichen, ihre Nachkommastellen passen aber zu den Angaben der Regelung.
+
+## Störungsspeicher
+
+`02-090 Störung 1` bis `3` zeigen Datum, Uhrzeit und Störung (1 ist die neueste), die Messwerte dazu stehen als Attribute am Sensor.
+Der Aufbau ist am Display geprüft (26.12.2026). Die Bezeichnungen der Störcodes stammen aus der TEM-Fachmannanleitung SE 6024 WPC,
+Kapitel 5.21, das Display selbst zeigt nur die Nummer.
